@@ -1,0 +1,441 @@
+/* ==========================================================================
+   1. 基礎重設與全局變數設定
+   ========================================================================== */
+:root {
+    --primary: #1E352F;       /* 大地森林綠 - 品牌主色 */
+    --accent: #D4AF37;        /* 香檳金 - 強調色與奢華點綴 */
+    --bg-light: #FDFBF7;      /* 暖杏白 - 大面積背景 */
+    --text-dark: #2A2A2A;     /* 深炭灰 - 高可讀性內文 */
+    --text-muted: #666666;    /* 輔助灰 - 說明文字 */
+    --white: #FFFFFF;
+    --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   2. 全域版型組件 (Layout Components)
+   ========================================================================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: var(--primary);
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title::after {
+    content: "✦";
+    display: block;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-top: 10px;
+}
+
+/* 按鈕樣式 */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. 導覽列與頂部結構
+   ========================================================================== */
+.promo-bar {
+    background-color: var(--primary);
+    color: var(--bg-light);
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 8px 0;
+    letter-spacing: 1px;
+}
+
+.main-header {
+    background-color: rgba(253, 251, 247, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(30, 53, 47, 0.05);
+    backdrop-filter: blur(5px);
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--primary);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    padding: 10px 0;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--accent);
+}
+
+/* 漢堡按鈕 (行動端專用) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: var(--primary);
+    transition: var(--transition);
+}
+
+/* ==========================================================================
+   4. SPA 分頁控制與核心網格系統
+   ========================================================================== */
+.page-section {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.page-section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 卡片網格佈局 */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(30, 53, 47, 0.05);
+}
+
+.card-img {
+    height: 320px;
+    background-size: cover;
+    background-position: center;
+    transition: var(--transition);
+}
+
+.card:hover .card-img {
+    transform: scale(1.03);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-body h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.card-body p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   5. 各別頁面特色 UI 樣式
+   ========================================================================== */
+/* 首頁 Hero */
+.hero-banner {
+    height: 70vh;
+    background: linear-gradient(rgba(30, 53, 47, 0.4), rgba(30, 53, 47, 0.4)), 
+                url('https://images.unsplash.com/photo-1515621061946-eff1c2a352bd?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+
+.hero-text h1 {
+    font-size: 2.8rem;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+/* 關於我們 */
+.about-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-content h3 {
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+    color: var(--primary);
+}
+
+.about-content p {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+}
+
+.about-img {
+    height: 450px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* 晶礦展飾 - 篩選系統 */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid var(--primary);
+    padding: 8px 20px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.portfolio-item {
+    transition: var(--transition);
+}
+
+/* 最新消息 */
+.news-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.news-item {
+    display: flex;
+    gap: 40px;
+    padding: 30px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.news-date {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--accent);
+    letter-spacing: 1px;
+    min-width: 100px;
+}
+
+.news-info h3 {
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+/* 聯絡我們表單 */
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--white);
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(30, 53, 47, 0.02);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(30, 53, 47, 0.1);
+    background-color: var(--bg-light);
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+    background-color: var(--white);
+}
+
+/* 吐司彈窗 */
+.toast {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 15px 30px;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2000;
+}
+
+.toast.show {
+    bottom: 40px;
+}
+
+/* 頁尾 */
+.main-footer {
+    background-color: var(--primary);
+    color: rgba(253, 251, 247, 0.6);
+    text-align: center;
+    padding: 30px 0;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ==========================================================================
+   6. RWD 行動端響應式斷點設定
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        width: 70%;
+        height: calc(100vh - 70px);
+        background-color: var(--bg-light);
+        flex-direction: column;
+        padding: 40px;
+        gap: 20px;
+        transition: var(--transition);
+        border-left: 1px solid rgba(0,0,0,0.05);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.02);
+    }
+
+    .nav-menu.open {
+        right: 0;
+    }
+
+    .about-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-img {
+        height: 300px;
+    }
+
+    .news-item {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+}
